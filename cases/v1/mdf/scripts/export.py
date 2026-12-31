@@ -42,7 +42,3 @@ def page(pdf,w,h,x0,y0,part,sub='',joint=None):
     pdf.savefig(f); plt.close(f)
 with PdfPages('out/gabarits-A3.pdf') as p:
     for q in PARTS: page(p,420,297,-65,-80,q)
-with PdfPages('out/gabarits-A4.pdf') as p:
-    for q in PARTS:
-        page(p,297,210,-14,-40,q,'(1/2, gauche)',150)
-        page(p,297,210,8,-40,q,'(2/2, droite)',150)

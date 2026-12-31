@@ -93,7 +93,7 @@ Chaque point se place avec deux distances : x depuis l’axe, y depuis le bord a
 ![Ordre de fabrication : percer, découper l'intérieur, coller, mettre au contour](schemas/4-fabrication.png)
 
 1. **Préparer les bruts.** Coupe 5 bruts de 300 × 127 mm qui gardent chacun un bord d’usine de 300 mm : ce sera le bord arrière, déjà droit et fini. Trace l’axe à l’équerre depuis ce bord.
-2. **Reporter le tracé.** Imprime les gabarits à 100 % et vérifie la règle de 100 mm. Colle-les avec le bord arrière sur le bord d’usine et l’axe sur l’axe. Contrôle ensuite quelques points avec les plans cotés.
+2. **Reporter le tracé.** Imprime les gabarits à 100 % et vérifie la règle de 100 mm. En A4, assemble d’abord les feuilles G et D de chaque pièce, puis contrôle les 200 mm entre les croix. Colle les gabarits avec le bord arrière sur le bord d’usine et l’axe sur l’axe. Contrôle ensuite quelques points avec les plans cotés.
 3. **Percer P1 à P4 ensemble.** Plaque les quatre bords d’usine contre une même butée, axes alignés, serre et perce les 9 trous à 2,4 mm. Perce d’abord les deux trous A, glisse une tige de 2 mm dans chacun, puis perce les autres. Agrandis ensuite les trous de P4 seule à 3,2 mm.
 4. **Tester un insert sur une chute.** Suis la méthode de la section suivante. Ne touche à P4 que si l’essai tient.
 5. **Découper l’intérieur de P2, P3, P4 et P5.** Perce un trou de départ dans la chute, scie à 1 mm du trait, puis finis contre une butée. Garde environ 4 mm de matière en trop devant et sur les côtés. Contrôle P4 avec la plaque avant de continuer.
@@ -149,8 +149,8 @@ Le [Cornholius](https://www.printables.com/model/1543214-cornholius-keyboard-cas
 
 ## Fichiers
 
-- `gabarits-A4.pdf` et `gabarits-A3.pdf` : gabarits à l'échelle 1:1. En A4, chaque pièce tient sur deux feuilles à raccorder.
+- `gabarits-A4.pdf` et `gabarits-A3.pdf` : gabarits à l'échelle 1:1. En A4, chaque pièce tient sur deux feuilles (G et D) à coller par une languette ; la première page explique l'assemblage.
 - `plans-cotes.pdf` : les plans cotés, points et distances de chaque pièce.
 - `dxf/` : une pièce par fichier, en mm, au contour final (laser ou CNC).
 - `schemas/` : les images de ce document.
-- `scripts/` : génération des fichiers. Dans un dossier de travail contenant tous les scripts, avec `/tmp/w` et `out/dxf` déjà créés, lancer `../scripts/geo.py`, puis `EXTRA=3 OUT=/tmp/w/bois ../scripts/plan.py`, puis `verif.py` (contrôle des jeux), `export.py`, `figs.py` et `cotes.py`. Dépendances : `svgelements`, `shapely`, `ezdxf`, `matplotlib`. `geo.py` contient le chemin du dépôt, à adapter.
+- `scripts/` : génération des fichiers. Dans un dossier de travail contenant tous les scripts, avec `/tmp/w` et `out/dxf` déjà créés, lancer `../scripts/geo.py`, puis `EXTRA=3 OUT=/tmp/w/bois ../scripts/plan.py`, puis `verif.py` (contrôle des jeux), `export.py`, `gabarits_a4.py`, `figs.py` et `cotes.py`. Dépendances : `svgelements`, `shapely`, `ezdxf`, `matplotlib`. `geo.py` contient le chemin du dépôt, à adapter.
