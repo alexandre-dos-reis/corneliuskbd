@@ -55,7 +55,7 @@ a.add_patch(pp(cale,fc='none',ec=ACC,ls='--',lw=1)); a.text(Xc,106,'cale collée
 for p in pads: a.add_patch(Circle(p,4,fc='none',ec=ACC,ls='--',lw=1))
 a.text(56,20,'patin',fontsize=8.5,color=ACC,va='center')
 a=axs[1]; a.annotate('13 mm',(UX,119),(UX,138),ha='center',fontsize=9,arrowprops=dict(arrowstyle='-',lw=.7))
-a=axs[3]; a.annotate('paroi fine\n2,8 à 3,7 mm',(58,118.5),(70,88),ha='center',fontsize=9,color=ACC,arrowprops=dict(arrowstyle='->',color=ACC,lw=1))
+a=axs[3]; a.annotate('paroi fine\n2,8 mm',(100,6.5),(100,34),ha='center',fontsize=9,color=ACC,arrowprops=dict(arrowstyle='->',color=ACC,lw=1))
 a=axs[4]; a.annotate('pont le plus étroit : 7,4 mm',(146,20),(222,-14),ha='center',fontsize=9,color=ACC,arrowprops=dict(arrowstyle='->',color=ACC,lw=1))
 a=axs[5]; a.set_title('P6 et P7 · Cale arrière · MDF 6 mm + 3 mm',fontsize=11.5,weight='bold',loc='left',color=INK)
 a.add_patch(Rectangle((55,78),180,14,fc=C6,ec=EDGE)); a.add_patch(Rectangle((55,48),180,14,fc=C3,ec=EDGE)); dim(a,(55,100),(235,100),'180'); dim(a,(48,78),(48,92),'14',v=True)
@@ -94,15 +94,15 @@ for ax,(ti,x) in zip(axs,xs):
 axs[0].annotate('',(91,0),(91,21),arrowprops=dict(arrowstyle='<->',lw=.8)); axs[0].text(91.5,23,'21 mm',fontsize=9.5)
 f.tight_layout(w_pad=.5); save(f,'3-coupes')
 # 4. ordre de fabrication
-f,axs=plt.subplots(2,2,figsize=(12,7.6)); axs=axs.ravel(); big=ext.buffer(4,join_style=2)
+f,axs=plt.subplots(2,2,figsize=(12,7.6)); axs=axs.ravel(); big=ext.buffer(4,join_style=2).intersection(box(-50,-50,350,122.5))
 bl=box(-10,-9,300,132)
 def base(ax,t): ax.set_title(t,fontsize=11.5,weight='bold',loc='left'); ax.set_xlim(-24,316); ax.set_ylim(-22,146); ax.set_aspect('equal'); ax.axis('off')
 a=axs[0]; base(a,'A. Percer P1 à P4 ensemble, en paquet')
-for i in(3,2,1,0): a.add_patch(Rectangle((-10+i*3,-9+i*3),304,135,fc=[C3,C6,C3,C6][i],ec=EDGE,lw=.8))
+for i in(3,2,1,0): a.add_patch(Rectangle((-5+i*3,-4.5+i*3),300,127,fc=[C3,C6,C3,C6][i],ec=EDGE,lw=.8))
 a.add_patch(pp(ext,fc='none',ec=INK,ls='--',lw=.9))
 for s in screws: a.add_patch(Circle(s,2.4,fc='white',ec=ACC,lw=1.6))
 a.text(145,64,'Ø 2,4 à travers tout le paquet\n(9 trous, foret bien droit)',ha='center',va='center',fontsize=10.5)
-a=axs[1]; base(a,'B. Découper l’intérieur, garder 4 mm dehors')
+a=axs[1]; base(a,'B. Découper l’intérieur, garder 4 mm devant et aux côtés')
 g=big.difference(A); a.add_patch(pp(g,fc=C6,ec=EDGE,lw=1)); a.add_patch(pp(ext,fc='none',ec=INK,ls='--',lw=.9)); a.add_patch(pp(A,fc='white',ec=ACC,lw=1.8))
 for s in screws: a.add_patch(Circle(s,1.9,fc=MET,ec=INK,lw=.7))
 a.text(145,66,'Trait rouge : à scier maintenant\nPointillé : contour final, scié à l’étape D\nPose les inserts tant que le bord est large',ha='center',va='center',fontsize=10.5)
@@ -119,7 +119,7 @@ for x in(42,218):
 a.text(130,103,'serrage',ha='center',fontsize=10); a.text(130,30,'(vue en coupe, hauteurs agrandies)',ha='center',fontsize=9,color='.35')
 a=axs[3]; base(a,'D. Visser, puis scier et poncer le contour d’un bloc')
 a.add_patch(pp(big.difference(ext),fc='#f3e6cf',ec='.55',lw=.8,hatch='///')); a.add_patch(pp(top,fc=C3,ec=EDGE,lw=1.2)); a.add_patch(pp(ext,fc='none',ec=ACC,lw=2))
-a.text(145,-19,'Zone hachurée : à enlever après collage, bac et cadre vissés ensemble',ha='center',fontsize=10)
+a.text(145,-19,'Zone hachurée : à enlever après collage. Le bord arrière est déjà fini.',ha='center',fontsize=10)
 f.tight_layout(h_pad=1.4); save(f,'4-fabrication')
 # 5. inserts
 f,axs=plt.subplots(1,4,figsize=(13,3.9))
@@ -138,7 +138,7 @@ for i,a in enumerate(axs):
 f.tight_layout(w_pad=.4); save(f,'5-inserts')
 # 6. assemblage final
 f,ax=plt.subplots(figsize=(9,9.4))
-bas=plate_out.difference(B); bas=[g for g in getattr(bas,'geoms',[bas]) if g.area>60]
+bas=plate_out.difference(B); bas=bas.intersection(box(0,0,C-13.5,130)).union(bas.intersection(box(C+13.5,0,300,130))); bas=[g for g in getattr(bas,'geoms',[bas]) if g.area>60]
 solid(ax,ext,0,3,C3,0); solid(ax,ringB,3,9,C6,1,holes=D_VIS+.6)
 for g in bas: ax.add_patch(pp(g,iso(12),fc=JNT,ec='none',zorder=2.5))
 solid(ax,B.buffer(-1.5),95,3,MOU,4); solid(ax,pcb,135,2,PCBC,6); solid(ax,plate,172,2,PLQ,8); solid(ax,ringA,222,6,C6,10); solid(ax,top,228,3,C3,12)
@@ -148,3 +148,31 @@ for s in(screws[6],screws[7],screws[8]):
     x,y=iso(0)(s); ax.annotate('',(x,y-6),(x,y-30),arrowprops=dict(arrowstyle='-|>',color=INK,lw=1.6))
 ax.text(iso(0)((145,0))[0]+92,-22,'9 vis M2 × 16 par dessous',fontsize=10.5,va='center')
 ax.set_xlim(-6,478); ax.set_ylim(-34,298); ax.set_aspect('equal'); ax.axis('off'); save(f,'6-assemblage')
+
+# 7. precision
+f,axs=plt.subplots(2,2,figsize=(12,8)); axs=axs.ravel()
+G='#1b7a4b'; BL='#1d5fa8'
+def b7(a,t,x,y): a.set_title(t,fontsize=11.5,weight='bold',loc='left'); a.set_xlim(*x); a.set_ylim(*y); a.set_aspect('equal'); a.axis('off')
+a=axs[0]; b7(a,'1. Tracer par points, jamais au rapporteur',(-20,310),(-22,160))
+a.add_patch(Rectangle((-5,-4.5),300,127,fc=C3,ec=EDGE)); a.plot([-12,302],[H,H],color=ACC,lw=2.4); a.plot([C,C],[-4,H],'-.',color=ACC)
+a.add_patch(pp(ext,fc='none',ec=INK,lw=1.2))
+for x,y in EXT:
+    for s in(-1,1): a.plot(*xy(s*x,y),'o',color=INK,ms=5)
+q=xy(-145,97.7); a.annotate('',(q[0],q[1]),(C,q[1]),arrowprops=dict(arrowstyle='<->',color=BL)); a.text(75,q[1]+5,'x = 145',color=BL,ha='center',fontsize=10)
+a.annotate('',(q[0]+4,q[1]),(q[0]+4,H),arrowprops=dict(arrowstyle='<->',color=BL)); a.text(q[0]+22,82,'y = 97,7',color=BL,fontsize=10)
+a.text(C,H+6,'bord d’usine = bord arrière, seule référence',ha='center',color=ACC,fontsize=10); a.text(C,-17,'Relie les points à la règle : les angles sont justes d’office',ha='center',fontsize=10)
+a=axs[1]; b7(a,'2. Scier à 1 mm du trait, finir contre une butée',(-4,64),(-9,29))
+a.add_patch(Rectangle((0,0),34,6,fc=C6,ec=EDGE)); a.add_patch(Rectangle((34,0),4,6,fc='#f3e6cf',ec='.5',hatch='///',lw=.6)); a.add_patch(Rectangle((8,6),26,6,fc='#cfd8e3',ec=INK)); a.text(21,9,'butée droite',ha='center',va='center',fontsize=9.5); a.text(17,3,'pièce',ha='center',va='center',fontsize=9.5)
+a.add_patch(Rectangle((38,-3),9,17,fc='#8c939a',ec=INK)); a.plot([38,38],[-3,14],color=ACC,lw=3); a.text(42.5,5.5,'cale\nà\nponcer',ha='center',va='center',fontsize=8.5,color='white')
+a.annotate('',(48,17),(38.5,17),arrowprops=dict(arrowstyle='<-',lw=1.6)); a.plot([34,34],[-3,16],'--',color=G,lw=1.4); a.text(34,17.5,'trait final',ha='center',color=G,fontsize=10)
+a.text(36,-6,'à poncer : 1 mm',ha='center',fontsize=9.5); a.text(3,20,'Butée collée au double face,\npile sur le trait. La cale\ns’arrête quand elle la touche.',fontsize=10,va='bottom')
+a=axs[2]; b7(a,'3. Un seul gabarit d’angle : 10°',(-20,230),(-30,75))
+a.add_patch(MP([(0,0),(200,0),(200,35.3)],fc=C3,ec=EDGE,lw=1.2)); dimc=dict(arrowstyle='<->',color=BL)
+a.annotate('',(0,-7),(200,-7),arrowprops=dimc); a.text(100,-14,'200 mm',ha='center',color=BL,fontsize=10,va='center'); a.annotate('',(207,0),(207,35.3),arrowprops=dimc); a.text(210,17,'35,3',color=BL,fontsize=10,va='center'); a.text(48,3.6,'10°',color=G,weight='bold',fontsize=11,va='center')
+a.text(0,50,'Il contrôle tous les biais à 10° : côtés, avant et presque\ntoutes les arêtes des fenêtres. Trace-le par ses cotes.',fontsize=10)
+a=axs[3]; b7(a,'4. Contrôler avec la vraie plaque et une carte bancaire',(-14,304),(-26,150))
+a.add_patch(pp(ringA,fc=C6,ec=EDGE)); a.add_patch(pp(plate,fc=PLQ,ec=INK,lw=.5))
+for x,y,w,h in((269.5,72,3,26),): a.add_patch(Rectangle((x,y),w,h,fc='#f2c230',ec=INK,lw=.8,zorder=5))
+a.text(C,H+8,'jaune : carte bancaire (0,76 mm), côté opposé à la poussée',ha='center',fontsize=10); a.text(C,-19,'Elle passe dans les 4 sens : P4 est bonne. Elle coince : ponce là.',ha='center',fontsize=10)
+a.annotate('',(112,64),(178,64),zorder=9,arrowprops=dict(arrowstyle='simple,head_width=1.6,head_length=1.4,tail_width=.6',fc=ACC,ec='white',lw=1));
+f.tight_layout(h_pad=1.5); save(f,'7-precision')

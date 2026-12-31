@@ -26,6 +26,7 @@ def page(pdf,w,h,x0,y0,part,sub='',joint=None):
     c,n,t,g,d=part
     f=plt.figure(figsize=(w/25.4,h/25.4)); ax=f.add_axes([0,0,1,1]); ax.set_xlim(x0,x0+w); ax.set_ylim(y0,y0+h); ax.axis('off')
     draw(ax,*part)
+    ax.plot([C,C],[-3,126],'-.',color='.6',lw=.35)
     tx=x0+15; ty=y0+h-14
     ax.text(tx,ty,f'{c} · {n} · MDF {t} mm · vue de dessus, arrière (USB) en haut {sub}',fontsize=11,weight='bold')
     note={'P4':'Perce Ø 2,4, puis agrandis au diamètre conseillé pour ton insert (Ø 3,2 en pointillé).','P5':'Pas de trous dans cette pièce.'}.get(c,'9 trous Ø 2,4.')
